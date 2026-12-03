@@ -37,3 +37,4 @@ if (!fs.existsSync(outputDir)) {
 }
 
 fs.writeFileSync(path.join(outputDir, 'output.txt'), chosen + '\n');
+// revised in build pass 2: tightened output
