@@ -5,7 +5,7 @@ const inputDir = process.env.MAKEFUN_INPUT_DIR || '/input';
 const outputDir = '/output';
 
 const lines = [
-  'Your grandma\'s secret ingredient was MSG — your version \'never tastes the same\' because you season yours with nostalgia instead of salt.',
+  "That dish doesn't taste the same because you're not missing an ingredient, you're missing the woman who ate first and told everyone else it was perfect.",
   'Your grandmother\'s secret recipe is just butter, salt, and the fact that nobody is allowed to criticize her.',
   'Salting your food before tasting it isn\'t seasoning, it\'s a vote of no confidence in the cook — and the cook is sitting right there.',
   'Nobody actually likes oysters; rich people just agreed to pretend first, and now nobody at this table can afford to back down.',
