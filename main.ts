@@ -10,15 +10,50 @@ const lines = [
   'Salting your food before tasting it isn\'t seasoning, it\'s a vote of no confidence in the cook — and the cook is sitting right there.',
   'Nobody actually likes oysters; rich people just agreed to pretend first, and now nobody at this table can afford to back down.',
   'Mashed potatoes are just butter with a spoon and a side-dish alibi.',
-  'You call it a family recipe, but it\'s just your aunt\'s ex-boyfriend\'s paella that nobody ever asked to taste again.',
-  'Your slow cooker isn\'t lazy cooking, it\'s a hostage negotiation where the beef finally agreed to be tender.',
-  'You didn\'t forget the salt, you just seasoned the whole meal with the silent judgment of everyone who watched you cook it.',
-  'Your soufflé collapsed because you opened the oven door — so did your uncle after three glasses of the wine you\'re now serving as dessert.',
-  'You keep calling it \'rustic\', but burnt garlic is just a cry for help from a pan that deserved better.',
-  'The secret to your brisket is low heat, patience, and the fact that your cousin has been threatening to leave since 2019.',
+  'You call it \'a little drizzle\' — the bottle has 120 calories and your jeans already know.',
+  'Your \'cheat day\' is Tuesday, Thursday, and the weekend; the salad is just the receipt you show the scale.',
+  'You said \'just one bite\' — the pan is empty, the plate is clean, and the dog is still looking at you.',
+  'Your slow cooker works perfectly; it\'s the four hours you spent on Facebook while it \'simmered\' that didn\'t.',
+  'You \'taste as I go\' — with a fork, a spoon, and a sleeve of Oreos you hid from yourself.',
+  'You call it \'comfort food\' — your cardiologist calls it a to-do list, and he\'s very organized.',
+  'Your meal prep Sunday is three containers of rice and a pint of ice cream you \'forgot\' was in the freezer.',
+  'You \'don\'t cook\' — you assemble; the microwave is your sous chef and it never asks for a raise.',
+  'You said \'I\'ll just have a salad\' — then the croutons arrived, and the croutons won.',
+  'Your family recipe has one secret ingredient: nobody else is allowed in the kitchen while you \'taste-test\'.',
+  'You \'save the good stuff for later\' — later is always now, and the good stuff is always gone.',
 ];
 
-const best = lines[0];
+const candidates = [
+  'You call it \'a little drizzle\' — the bottle has 120 calories and your jeans already know.',
+  'Your \'cheat day\' is Tuesday, Thursday, and the weekend; the salad is just the receipt you show the scale.',
+  'You said \'just one bite\' — the pan is empty, the plate is clean, and the dog is still looking at you.',
+  'Your slow cooker works perfectly; it\'s the four hours you spent on Facebook while it \'simmered\' that didn\'t.',
+  'You \'taste as I go\' — with a fork, a spoon, and a sleeve of Oreos you hid from yourself.',
+  'You call it \'comfort food\' — your cardiologist calls it a to-do list, and he\'s very organized.',
+  'Your meal prep Sunday is three containers of rice and a pint of ice cream you \'forgot\' was in the freezer.',
+  'You \'don\'t cook\' — you assemble; the microwave is your sous chef and it never asks for a raise.',
+  'You said \'I\'ll just have a salad\' — then the croutons arrived, and the croutons won.',
+  'Your family recipe has one secret ingredient: nobody else is allowed in the kitchen while you \'taste-test\'.',
+  'You \'save the good stuff for later\' — later is always now, and the good stuff is always gone.',
+];
+
+const chosen = candidates[0];
+
+const inputFile = path.join(inputDir, 'input.txt');
+const outputFile = path.join(outputDir, 'output.txt');
+
+let input = '';
+try {
+  input = fs.readFileSync(inputFile, 'utf8');
+} catch {
+  input = '';
+}
+
+const prompt = input.trim() || 'Say one line at the dinner table.';
+
+const output = `${chosen}\n`;
 
 fs.mkdirSync(outputDir, { recursive: true });
-fs.writeFileSync(path.join(outputDir, 'one-line.txt'), best + '\n');
+fs.writeFileSync(outputFile, output);
+
+console.log(output.trim());
